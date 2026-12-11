@@ -10,33 +10,272 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as KatalogRouteImport } from './routes/katalog'
+import { Route as KeranjangRouteImport } from './routes/keranjang'
+import { Route as LacakRouteImport } from './routes/lacak'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TentangRouteImport } from './routes/tentang'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AuthenticatedAkunRouteImport } from './routes/_authenticated/akun'
+import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
+import { Route as ProdukSlugRouteImport } from './routes/produk.$slug'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminKategoriRouteImport } from './routes/_authenticated/admin/kategori'
+import { Route as AuthenticatedAdminPelangganRouteImport } from './routes/_authenticated/admin/pelanggan'
+import { Route as AuthenticatedAdminPengaturanRouteImport } from './routes/_authenticated/admin/pengaturan'
+import { Route as AuthenticatedAdminPesananRouteImport } from './routes/_authenticated/admin/pesanan'
+import { Route as AuthenticatedAdminProdukRouteImport } from './routes/_authenticated/admin/produk'
+import { Route as AuthenticatedAdminPromoRouteImport } from './routes/_authenticated/admin/promo'
+import { Route as AuthenticatedPesananInvoiceRouteImport } from './routes/_authenticated/pesanan.$invoice'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KatalogRoute = KatalogRouteImport.update({
+  id: '/katalog',
+  path: '/katalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KeranjangRoute = KeranjangRouteImport.update({
+  id: '/keranjang',
+  path: '/keranjang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LacakRoute = LacakRouteImport.update({
+  id: '/lacak',
+  path: '/lacak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TentangRoute = TentangRouteImport.update({
+  id: '/tentang',
+  path: '/tentang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAkunRoute = AuthenticatedAkunRouteImport.update({
+  id: '/akun',
+  path: '/akun',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCheckoutRoute = AuthenticatedCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ProdukSlugRoute = ProdukSlugRouteImport.update({
+  id: '/produk/$slug',
+  path: '/produk/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminKategoriRoute =
+  AuthenticatedAdminKategoriRouteImport.update({
+    id: '/kategori',
+    path: '/kategori',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminPelangganRoute =
+  AuthenticatedAdminPelangganRouteImport.update({
+    id: '/pelanggan',
+    path: '/pelanggan',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminPengaturanRoute =
+  AuthenticatedAdminPengaturanRouteImport.update({
+    id: '/pengaturan',
+    path: '/pengaturan',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminPesananRoute =
+  AuthenticatedAdminPesananRouteImport.update({
+    id: '/pesanan',
+    path: '/pesanan',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminProdukRoute =
+  AuthenticatedAdminProdukRouteImport.update({
+    id: '/produk',
+    path: '/produk',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminPromoRoute = AuthenticatedAdminPromoRouteImport.update({
+  id: '/promo',
+  path: '/promo',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedPesananInvoiceRoute =
+  AuthenticatedPesananInvoiceRouteImport.update({
+    id: '/pesanan/$invoice',
+    path: '/pesanan/$invoice',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/katalog': typeof KatalogRoute
+  '/keranjang': typeof KeranjangRoute
+  '/lacak': typeof LacakRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/tentang': typeof TentangRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/akun': typeof AuthenticatedAkunRoute
+  '/checkout': typeof AuthenticatedCheckoutRoute
+  '/produk/$slug': typeof ProdukSlugRoute
+  '/admin/kategori': typeof AuthenticatedAdminKategoriRoute
+  '/admin/pelanggan': typeof AuthenticatedAdminPelangganRoute
+  '/admin/pengaturan': typeof AuthenticatedAdminPengaturanRoute
+  '/admin/pesanan': typeof AuthenticatedAdminPesananRoute
+  '/admin/produk': typeof AuthenticatedAdminProdukRoute
+  '/admin/promo': typeof AuthenticatedAdminPromoRoute
+  '/pesanan/$invoice': typeof AuthenticatedPesananInvoiceRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/katalog': typeof KatalogRoute
+  '/keranjang': typeof KeranjangRoute
+  '/lacak': typeof LacakRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/tentang': typeof TentangRoute
+  '/akun': typeof AuthenticatedAkunRoute
+  '/checkout': typeof AuthenticatedCheckoutRoute
+  '/produk/$slug': typeof ProdukSlugRoute
+  '/admin/kategori': typeof AuthenticatedAdminKategoriRoute
+  '/admin/pelanggan': typeof AuthenticatedAdminPelangganRoute
+  '/admin/pengaturan': typeof AuthenticatedAdminPengaturanRoute
+  '/admin/pesanan': typeof AuthenticatedAdminPesananRoute
+  '/admin/produk': typeof AuthenticatedAdminProdukRoute
+  '/admin/promo': typeof AuthenticatedAdminPromoRoute
+  '/pesanan/$invoice': typeof AuthenticatedPesananInvoiceRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/katalog': typeof KatalogRoute
+  '/keranjang': typeof KeranjangRoute
+  '/lacak': typeof LacakRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/tentang': typeof TentangRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/_authenticated/akun': typeof AuthenticatedAkunRoute
+  '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
+  '/produk/$slug': typeof ProdukSlugRoute
+  '/_authenticated/admin/kategori': typeof AuthenticatedAdminKategoriRoute
+  '/_authenticated/admin/pelanggan': typeof AuthenticatedAdminPelangganRoute
+  '/_authenticated/admin/pengaturan': typeof AuthenticatedAdminPengaturanRoute
+  '/_authenticated/admin/pesanan': typeof AuthenticatedAdminPesananRoute
+  '/_authenticated/admin/produk': typeof AuthenticatedAdminProdukRoute
+  '/_authenticated/admin/promo': typeof AuthenticatedAdminPromoRoute
+  '/_authenticated/pesanan/$invoice': typeof AuthenticatedPesananInvoiceRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/katalog'
+    | '/keranjang'
+    | '/lacak'
+    | '/reset-password'
+    | '/tentang'
+    | '/admin'
+    | '/akun'
+    | '/checkout'
+    | '/produk/$slug'
+    | '/admin/kategori'
+    | '/admin/pelanggan'
+    | '/admin/pengaturan'
+    | '/admin/pesanan'
+    | '/admin/produk'
+    | '/admin/promo'
+    | '/pesanan/$invoice'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/katalog'
+    | '/keranjang'
+    | '/lacak'
+    | '/reset-password'
+    | '/tentang'
+    | '/akun'
+    | '/checkout'
+    | '/produk/$slug'
+    | '/admin/kategori'
+    | '/admin/pelanggan'
+    | '/admin/pengaturan'
+    | '/admin/pesanan'
+    | '/admin/produk'
+    | '/admin/promo'
+    | '/pesanan/$invoice'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/katalog'
+    | '/keranjang'
+    | '/lacak'
+    | '/reset-password'
+    | '/tentang'
+    | '/_authenticated/admin'
+    | '/_authenticated/akun'
+    | '/_authenticated/checkout'
+    | '/produk/$slug'
+    | '/_authenticated/admin/kategori'
+    | '/_authenticated/admin/pelanggan'
+    | '/_authenticated/admin/pengaturan'
+    | '/_authenticated/admin/pesanan'
+    | '/_authenticated/admin/produk'
+    | '/_authenticated/admin/promo'
+    | '/_authenticated/pesanan/$invoice'
+    | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  KatalogRoute: typeof KatalogRoute
+  KeranjangRoute: typeof KeranjangRoute
+  LacakRoute: typeof LacakRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  TentangRoute: typeof TentangRoute
+  ProdukSlugRoute: typeof ProdukSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +287,195 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/katalog': {
+      id: '/katalog'
+      path: '/katalog'
+      fullPath: '/katalog'
+      preLoaderRoute: typeof KatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/keranjang': {
+      id: '/keranjang'
+      path: '/keranjang'
+      fullPath: '/keranjang'
+      preLoaderRoute: typeof KeranjangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lacak': {
+      id: '/lacak'
+      path: '/lacak'
+      fullPath: '/lacak'
+      preLoaderRoute: typeof LacakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tentang': {
+      id: '/tentang'
+      path: '/tentang'
+      fullPath: '/tentang'
+      preLoaderRoute: typeof TentangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/akun': {
+      id: '/_authenticated/akun'
+      path: '/akun'
+      fullPath: '/akun'
+      preLoaderRoute: typeof AuthenticatedAkunRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/checkout': {
+      id: '/_authenticated/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof AuthenticatedCheckoutRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/produk/$slug': {
+      id: '/produk/$slug'
+      path: '/produk/$slug'
+      fullPath: '/produk/$slug'
+      preLoaderRoute: typeof ProdukSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/kategori': {
+      id: '/_authenticated/admin/kategori'
+      path: '/kategori'
+      fullPath: '/admin/kategori'
+      preLoaderRoute: typeof AuthenticatedAdminKategoriRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/pelanggan': {
+      id: '/_authenticated/admin/pelanggan'
+      path: '/pelanggan'
+      fullPath: '/admin/pelanggan'
+      preLoaderRoute: typeof AuthenticatedAdminPelangganRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/pengaturan': {
+      id: '/_authenticated/admin/pengaturan'
+      path: '/pengaturan'
+      fullPath: '/admin/pengaturan'
+      preLoaderRoute: typeof AuthenticatedAdminPengaturanRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/pesanan': {
+      id: '/_authenticated/admin/pesanan'
+      path: '/pesanan'
+      fullPath: '/admin/pesanan'
+      preLoaderRoute: typeof AuthenticatedAdminPesananRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/produk': {
+      id: '/_authenticated/admin/produk'
+      path: '/produk'
+      fullPath: '/admin/produk'
+      preLoaderRoute: typeof AuthenticatedAdminProdukRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/promo': {
+      id: '/_authenticated/admin/promo'
+      path: '/promo'
+      fullPath: '/admin/promo'
+      preLoaderRoute: typeof AuthenticatedAdminPromoRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/pesanan/$invoice': {
+      id: '/_authenticated/pesanan/$invoice'
+      path: '/pesanan/$invoice'
+      fullPath: '/pesanan/$invoice'
+      preLoaderRoute: typeof AuthenticatedPesananInvoiceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminKategoriRoute: typeof AuthenticatedAdminKategoriRoute
+  AuthenticatedAdminPelangganRoute: typeof AuthenticatedAdminPelangganRoute
+  AuthenticatedAdminPengaturanRoute: typeof AuthenticatedAdminPengaturanRoute
+  AuthenticatedAdminPesananRoute: typeof AuthenticatedAdminPesananRoute
+  AuthenticatedAdminProdukRoute: typeof AuthenticatedAdminProdukRoute
+  AuthenticatedAdminPromoRoute: typeof AuthenticatedAdminPromoRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminKategoriRoute: AuthenticatedAdminKategoriRoute,
+    AuthenticatedAdminPelangganRoute: AuthenticatedAdminPelangganRoute,
+    AuthenticatedAdminPengaturanRoute: AuthenticatedAdminPengaturanRoute,
+    AuthenticatedAdminPesananRoute: AuthenticatedAdminPesananRoute,
+    AuthenticatedAdminProdukRoute: AuthenticatedAdminProdukRoute,
+    AuthenticatedAdminPromoRoute: AuthenticatedAdminPromoRoute,
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
+  AuthenticatedAkunRoute: typeof AuthenticatedAkunRoute
+  AuthenticatedCheckoutRoute: typeof AuthenticatedCheckoutRoute
+  AuthenticatedPesananInvoiceRoute: typeof AuthenticatedPesananInvoiceRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
+  AuthenticatedAkunRoute: AuthenticatedAkunRoute,
+  AuthenticatedCheckoutRoute: AuthenticatedCheckoutRoute,
+  AuthenticatedPesananInvoiceRoute: AuthenticatedPesananInvoiceRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  KatalogRoute: KatalogRoute,
+  KeranjangRoute: KeranjangRoute,
+  LacakRoute: LacakRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  TentangRoute: TentangRoute,
+  ProdukSlugRoute: ProdukSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
